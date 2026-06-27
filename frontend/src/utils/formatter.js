@@ -1,9 +1,10 @@
 export const formatDate = (dateString) => {
   const options = { weekday: 'short', month: 'short', day: 'numeric' };
-  return new Date(dateString).toLocaleDateString('en-US', options);
+  const [year, month, day] = dateString.split('-');
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', options);
 };
 
 export const getDifficultyLabel = (level) => {
-  const labels = ["Easy", "Moderate", "Hard", "Very Hard", "Extreme"];
-  return labels[level - 1] || "Unknown";
+  const labels = { 1: "Easy", 3: "Medium", 5: "Hard" };
+  return labels[level] || "Unknown";
 };

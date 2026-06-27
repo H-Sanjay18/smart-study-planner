@@ -28,8 +28,8 @@ const generateSchedule = (topics, dailyHours) => {
   while (!pq.isEmpty()) {
     const currentTopic = pq.dequeue();
     
-    // Check if fits in today
-    if (hoursUsedToday + currentTopic.duration <= dailyHours) {
+    // Check if fits in today or if it's the start of a new day
+    if (hoursUsedToday === 0 || hoursUsedToday + currentTopic.duration <= dailyHours) {
       schedule.push({
         ...currentTopic,
         scheduledDate: formatDate(currentDate)
